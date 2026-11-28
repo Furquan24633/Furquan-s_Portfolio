@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Furquan Ahmed</title>
+<meta name="description" content="Furquan Ahmed — Data Analyst in Mumbai. Power BI, SQL, Python, Excel, data quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single verified "record" — hero record card, KPI strip, then stacked sections labelled like SQL comments */
+:root {
+  --bg: #F2F5F4;
+  --surface: #FFFFFF;
+  --ink: #10241F;
+  --muted: #566862;
+  --line: #D5DFDB;
+  --accent: #0E7067;
+  --accent-soft: #DCEFEC;
+  --amber: #C98A06;
+  --ok: #157F3B;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1613; --surface: #13201C; --ink: #E4EDEA; --muted: #93A6A0;
+    --line: #233630; --accent: #43C4B4; --accent-soft: #163A35; --amber: #F0B43A; --ok: #4ED07C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1613; --surface: #13201C; --ink: #E4EDEA; --muted: #93A6A0;
+  --line: #233630; --accent: #43C4B4; --accent-soft: #163A35; --amber: #F0B43A; --ok: #4ED07C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 0.92rem; }
+.nav ul a { color: var(--muted); text-decoration: none; }
+.nav ul a:hover { color: var(--ink); }
+@media (max-width: 640px) { .nav ul { display: none; } }
+
+/* Hero */
+.hero { padding-block: 72px 48px; }
+.hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+h1 {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 0.98; letter-spacing: -0.035em;
+  margin: 18px 0 18px; text-wrap: balance;
+}
+.role { font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--muted); margin: 0 0 22px; letter-spacing: -0.01em; }
+.role b { color: var(--ink); font-weight: 700; }
+.lede { max-width: 58ch; color: var(--muted); margin: 0 0 30px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn svg { width: 18px; height: 18px; }
+
+/* Record card */
+.record {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: var(--mono); font-size: 0.84rem; overflow: hidden;
+  box-shadow: 0 24px 50px -30px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.record-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.76rem; }
+.status { color: var(--ok); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.record dl { margin: 0; padding: 8px 18px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; }
+.record dt, .record dd { padding: 7px 0; border-bottom: 1px dashed var(--line); margin: 0; }
+.record dt { color: var(--muted); }
+.record dd { color: var(--ink); overflow-wrap: anywhere; }
+.record dl > :nth-last-child(-n+2) { border-bottom: 0; }
+.record .k { color: var(--amber); }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 56px; }
+.kpi { padding: 22px 24px; border-left: 1px solid var(--line); }
+.kpi:first-child { border-left: 0; }
+.kpi .n { font-family: var(--display); font-weight: 800; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi .n small { color: var(--accent); font-size: 1.4rem; }
+.kpi .l { color: var(--muted); font-size: 0.86rem; margin-top: 8px; }
+
+/* Sections */
+section.block { padding-block: 64px; border-top: 1px solid var(--line); }
+.sec-label { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin: 0 0 8px; }
+.sec-label::before { content: "-- "; color: var(--accent); }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 36px; text-wrap: balance; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.skill-group h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chip { font-size: 0.88rem; padding: 6px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); }
+
+/* Experience timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.job { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding-block: 28px; border-bottom: 1px dashed var(--line); }
+.job:first-child { padding-top: 0; }
+.job:last-child { border-bottom: 0; }
+.job > * { min-width: 0; }
+.when { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.when .now { display: inline-block; margin-top: 8px; font-size: 0.72rem; color: var(--ok); border: 1px solid currentColor; padding: 2px 8px; border-radius: 999px; }
+.job h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.job .org { color: var(--accent); font-weight: 600; margin: 2px 0 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.job .org a { font-weight: 500; font-size: 0.85rem; }
+.job ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.job li { margin-bottom: 6px; }
+.job li::marker { color: var(--accent); }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color .2s ease, transform .2s ease; }
+.project:hover { border-color: var(--accent); transform: translateY(-3px); }
+.project .tool { font-family: var(--mono); font-size: 0.76rem; color: var(--amber); text-transform: uppercase; letter-spacing: 0.05em; }
+.project h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; margin: 0; line-height: 1.2; }
+.project p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+.project .metric { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 12px; }
+.project .go { margin-top: auto; font-weight: 600; font-size: 0.92rem; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.project .go:hover { text-decoration: underline; }
+
+/* Education & certs */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.edu-grid > * { min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.panel h3 { font-family: var(--display); font-size: 1.25rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+.panel .meta { color: var(--muted); margin: 0 0 16px; font-size: 0.94rem; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { font-size: 0.88rem; font-weight: 500; }
+.certs { list-style: none; margin: 0; padding: 0; }
+.certs li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.certs li:last-child { border-bottom: 0; }
+.certs a { font-size: 0.85rem; white-space: nowrap; font-weight: 500; }
+
+/* Contact */
+.contact { padding-block: 72px 56px; border-top: 1px solid var(--line); }
+.contact h2 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); margin-bottom: 18px; }
+.contact p.lede { margin-bottom: 30px; }
+.contact-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 760px; }
+.crow { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.crow div { min-width: 0; }
+.crow .lbl { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.crow .val { font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.crow a.val { color: var(--ink); text-decoration: none; }
+.crow a.val:hover { color: var(--accent); }
+.copy { font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; flex-shrink: 0; }
+footer { color: var(--muted); font-size: 0.85rem; padding-block: 28px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .projects { grid-template-columns: 1fr 1fr; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .hero { padding-block: 44px 32px; }
+  .skills, .projects, .edu-grid, .contact-rows { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 8px; }
+  section.block { padding-block: 48px; }
+  .kpi { padding: 18px; }
+  .kpi .n { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Furquan<span>.</span></a>
+    <ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to Data Analyst roles · Mumbai</div>
+        <h1>Furquan Ahmed</h1>
+        <p class="role"><b>Data Analyst</b> · Data Mining · Quality Assurance</p>
+        <p class="lede">I turn messy data into clean, trustworthy reports. I build interactive Power BI dashboards, clean and transform data with Excel, SQL and Python, and validate 500+ B2B records every day with a quality-first approach.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View my projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/furquan-ahmed2463/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/Furquan24633" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.4 4.8 18.4 5 18.4 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <aside class="record" aria-label="Profile summary">
+        <div class="record-head"><span>analysts / furquan_ahmed</span><span class="status">Verified</span></div>
+        <dl>
+          <dt>role</dt><dd>Data Analyst</dd>
+          <dt>location</dt><dd>Mumbai, Maharashtra</dd>
+          <dt>experience</dt><dd><span class="k">1+</span> years</dd>
+          <dt>degree</dt><dd>MSc Computer Science</dd>
+          <dt>stack</dt><dd>Power BI · SQL · PostgreSQL · Python · Excel</dd>
+          <dt>current</dt><dd>ZS Pvt. Ltd.</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="n">1<small>+</small></div><div class="l">Years of hands-on data experience</div></div>
+      <div class="kpi"><div class="n">500<small>+</small></div><div class="l">B2B records validated every day</div></div>
+      <div class="kpi"><div class="n">7,043</div><div class="l">Customer records analysed for churn</div></div>
+      <div class="kpi"><div class="n">5</div><div class="l">Certifications in analytics tools</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="skills">
+    <div class="wrap">
+      <p class="sec-label">technical skills</p>
+      <h2>Tools I use to clean, analyse and report</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Data Analytics</h3>
+          <ul class="chips">
+            <li class="chip">Data Cleaning &amp; Transformation</li><li class="chip">Data Mining</li><li class="chip">Data Validation</li><li class="chip">Data Quality Checks</li><li class="chip">ETL Processes</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>BI &amp; Reporting</h3>
+          <ul class="chips">
+            <li class="chip">Power BI</li><li class="chip">Dashboard Development</li><li class="chip">Data Visualization</li><li class="chip">Power Query</li><li class="chip">Excel Reporting</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Databases &amp; Programming</h3>
+          <ul class="chips">
+            <li class="chip">PostgreSQL</li><li class="chip">SQL</li><li class="chip">Python (Pandas, Matplotlib, Seaborn)</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="chips">
+            <li class="chip">Microsoft Excel (Advanced)</li><li class="chip">Pivot Tables</li><li class="chip">Power BI</li><li class="chip">Power Automate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <p class="sec-label">professional experience</p>
+      <h2>Where I've worked</h2>
+      <ol class="timeline" reversed>
+        <li class="job">
+          <div class="when">Sep 2026 – Present<br><span class="now">Current role</span></div>
+          <div>
+            <h3>Data Mining &amp; Quality Assurance</h3>
+            <p class="org">ZS Pvt. Ltd. <a href="https://drive.google.com/file/d/1Mlx53Z_G9OU3fL82W8U1G6jRePazDoWm/view?usp=sharing" target="_blank" rel="noopener">View document ↗</a></p>
+            <ul>
+              <li>Mine 500+ B2B URLs daily for distributors, suppliers and industrial service providers against strict client criteria, delivering only verified, working leads.</li>
+              <li>Run QA on 500+ records a day: website status, business relevance, contact accuracy and service category, marked Working / Not Working with a rejection reason.</li>
+              <li>Prepare daily QA reports in Excel covering total leads, working % and quality issues.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Nov 2025</div>
+          <div>
+            <h3>Data Analytics Intern</h3>
+            <p class="org">CodeAlpha · Remote <a href="https://drive.google.com/file/d/1rc1sQobdvYfFjEB9x2hkdQodqyKPWyaD/view?usp=sharing" target="_blank" rel="noopener">View certificate ↗</a></p>
+            <ul>
+              <li>Completed a one-month virtual internship focused on data analytics.</li>
+              <li>Applied analytical skills and picked up new technologies on assigned tasks.</li>
+              <li>Strengthened problem-solving, analytical thinking and teamwork.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jan 2024 – Oct 2025</div>
+          <div>
+            <h3>Jr. Data Analyst</h3>
+            <p class="org">National Connect</p>
+            <ul>
+              <li>Collected, extracted and organised data for daily reporting and business operations.</li>
+              <li>Cleaned, analysed and summarised datasets with Excel, Pivot Tables and formulas.</li>
+              <li>Built Excel reports to track data, spot discrepancies and support the team.</li>
+              <li>Automated repetitive tasks with Power Automate to speed up workflows.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <p class="sec-label">projects</p>
+      <h2>Selected dashboards and analysis</h2>
+      <div class="projects">
+        <article class="project">
+          <span class="tool">Power BI</span>
+          <h3>Performance Tracker</h3>
+          <p>Interactive dashboard tracking profit, sales, returns and manager performance, with KPI cards, monthly trends, regional insights, year-over-year comparisons and top cities.</p>
+          <div class="metric">Drill-through filters · KPI cards · YoY</div>
+          <a class="go" href="https://lnkd.in/p/deYTyEpu" target="_blank" rel="noopener">View project ↗</a>
+        </article>
+        <article class="project">
+          <span class="tool">Microsoft Excel</span>
+          <h3>Super Store Sales Dashboard</h3>
+          <p>Interactive Excel dashboard analysing yearly sales performance by region, laid out so business insights are quick to read.</p>
+          <div class="metric">Pivot tables · Slicers · Regional view</div>
+          <a class="go" href="https://github.com/Furquan24633/Excel_Project-/tree/main" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+        <article class="project">
+          <span class="tool">Python</span>
+          <h3>Customer Churn Analysis</h3>
+          <p>Cleaned and explored 7,043 customer records to find what drives churn: contract type, tenure, payment method and internet service.</p>
+          <div class="metric">Pandas · EDA · Matplotlib / Seaborn</div>
+          <a class="go" href="https://drive.google.com/file/d/1KzIn6NkVaFWhG0xN6aiAz0LOnYv9oABc/view?usp=sharing" target="_blank" rel="noopener">View project ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <p class="sec-label">education &amp; certifications</p>
+      <h2>Learning and credentials</h2>
+      <div class="edu-grid">
+        <div class="panel">
+          <h3>MSc in Computer Science</h3>
+          <p class="meta">SGBAU Amravati University · Jan 2022 – Apr 2024 · CGPA 6.59</p>
+          <div class="links">
+            <a href="https://drive.google.com/file/d/1gNux0u2iZYEW4mes26mqKVzmUTLxfD0J/view?usp=sharing" target="_blank" rel="noopener">Degree ↗</a>
+            <a href="https://drive.google.com/file/d/1ajRKUo39z_onl-LP0WdA0ub5vhXE65z9/view?usp=sharing" target="_blank" rel="noopener">Marksheet ↗</a>
+          </div>
+        </div>
+        <div class="panel">
+          <ul class="certs">
+            <li><span>Power BI for Data Analytics</span><a href="https://drive.google.com/file/d/1NqCMDNcx7Sr1hjzkyl9H-hTIk1KIJnbm/view?usp=sharing" target="_blank" rel="noopener">View ↗</a></li>
+            <li><span>AI &amp; ChatGPT for Productivity</span><a href="https://drive.google.com/file/d/16V3tnhrSGRk4lDGomLARY8KZaZSzdbHw/view?usp=sharing" target="_blank" rel="noopener">View ↗</a></li>
+            <li><span>Advanced Microsoft Excel</span><a href="https://drive.google.com/file/d/10fWBPlNLpvNJbHMaxNbue7sw_t54baJI/view?usp=sharing" target="_blank" rel="noopener">View ↗</a></li>
+            <li><span>PostgreSQL</span><a href="https://drive.google.com/file/d/1Z0sgCy363msNIPHkYzeuaDIZbXaBrOCq/view?usp=sharing" target="_blank" rel="noopener">View ↗</a></li>
+            <li><span>Power Automate</span><a href="https://drive.google.com/file/d/1cTTK8OSthv4TUVXh71-3TscaZJShRghm/view?usp=sharing" target="_blank" rel="noopener">View ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="sec-label">contact</p>
+      <h2>Let's work with your data.</h2>
+      <p class="lede">I'm looking for Data Analyst roles where clean data and clear reporting matter. The fastest way to reach me is email.</p>
+      <div class="contact-rows">
+        <div class="crow"><div><div class="lbl">Email</div><span class="val" id="email">furquan.ahmed.fa@gmail.com</span></div><button class="copy" type="button" data-copy="email">Copy</button></div>
+        <div class="crow"><div><div class="lbl">Phone</div><span class="val" id="phone">+91 82376 88693</span></div><button class="copy" type="button" data-copy="phone">Copy</button></div>
+        <div class="crow"><div><div class="lbl">LinkedIn</div><a class="val" href="https://www.linkedin.com/in/furquan-ahmed2463/" target="_blank" rel="noopener">furquan-ahmed2463 ↗</a></div></div>
+        <div class="crow"><div><div class="lbl">GitHub</div><a class="val" href="https://github.com/Furquan24633" target="_blank" rel="noopener">Furquan24633 ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer><span>© 2026 Furquan Ahmed</span><span>Data Analyst · Mumbai, India</span></footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent.trim();
+    function done(label) { btn.textContent = label; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      done('Selected');
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
